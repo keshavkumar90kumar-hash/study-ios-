@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f4" />
+  <title>Studywell — Learn from your notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">s</span><span>studywell</span></a>
+      <div class="workspace-label">YOUR WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#upload"><span class="nav-icon">▧</span> Study space</a>
+        <a class="nav-item" href="#materials"><span class="nav-icon">▤</span> My materials <span class="nav-count" id="material-count">0</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-mark">?</div><div><strong>Made for curious minds</strong><small>Your notes, made easier to learn.</small></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Study space</b></div><div class="avatar">S</div></header>
+      <section class="intro" id="upload">
+        <div class="eyebrow"><span class="sparkle">✳</span> YOUR PERSONAL STUDY STUDIO</div>
+        <h1>Make your material<br><em>make sense.</em></h1>
+        <p>Drop in a PDF and turn it into a study session that works for you.</p>
+      </section>
+      <section class="upload-card" id="drop-zone">
+        <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+        <div class="upload-icon">↑</div>
+        <h2>Bring your notes to life</h2>
+        <p>Upload a PDF and we’ll shape it into a focused study kit.</p>
+        <button class="primary-btn" id="choose-file">Choose a PDF <span>↗</span></button>
+        <div class="file-note">PDF files · up to 30 MB</div>
+        <div class="drag-note">or drag and drop anywhere in this box</div>
+      </section>
+      <div class="status-line" id="status" aria-live="polite"></div>
+      <section class="results hidden" id="results">
+        <div class="document-bar"><div class="doc-icon">PDF</div><div class="doc-info"><strong id="doc-name">Your material</strong><small id="doc-meta">Ready to study</small></div><button class="text-button" id="remove-file">Remove</button></div>
+        <div class="result-heading"><div><div class="eyebrow">YOUR STUDY KIT</div><h2>Pick your way in.</h2></div><button class="outline-btn" id="copy-summary">Copy recap</button></div>
+        <div class="tabs" role="tablist"><button class="tab active" data-tab="recap">Quick recap</button><button class="tab" data-tab="quiz">Quiz <span class="tab-dot"></span></button><button class="tab" data-tab="shorts">Short questions</button><button class="tab" data-tab="map">Flowchart</button></div>
+        <div class="panel" id="panel-recap"></div><div class="panel hidden" id="panel-quiz"></div><div class="panel hidden" id="panel-shorts"></div><div class="panel hidden" id="panel-map"></div>
+      </section>
+      <footer>Built for better study days <span>✳</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
